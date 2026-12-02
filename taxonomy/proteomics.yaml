@@ -130,7 +130,8 @@ technologies:
         platforms:
           - {name: Platinum (Quantum-Si), query: '"Quantum-Si"', context: ['protein sequencing', 'Platinum Pro', 'single-molecule protein', 'Next-Generation Protein Sequencing'], vendor: Quantum-Si, launched: 2023,
              note: '"peptide" and "Platinum" context let in SI-unit metrology papers ("quantum SI")'}
-    note: Erisyon, Glyphic and Portal Biotech are pre-commercial; add when they ship
+    # Lunar Biosciences (Pleasanton CA, Fapon-backed; nanopore proteoform platform): no product or early access found 2026-11-30
+    note: Erisyon, Glyphic, Portal Biotech and Lunar Biosciences are pre-commercial; add when they ship
     cpc:
       - G01N33/6818  # sequencing of polypeptides (check)
     cpc_note: reference only; matching uses the shared life-science CPC scope in ingest/uspto.py
