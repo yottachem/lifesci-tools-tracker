@@ -53,6 +53,7 @@
 {% endfor %}
 </tbody></table></div>
 {% if plat_rows | selectattr("low") | list %}<p class="note-p">Low: under 0.8 precision on a labeled random sample. Counts for these platforms include mentions that aren't uses (for example, author disclosures), so read their trend, not their level.</p>{% endif %}
+{% if diligence %}<p class="sub">Stated specifications for these platforms, side by side, are in the <a href="{{ diligence }}">spec library</a> of the Technical Due Diligence Scorecard.</p>{% endif %}
 
 <div class="two">
 <section>

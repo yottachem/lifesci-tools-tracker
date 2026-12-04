@@ -22,6 +22,13 @@ import charts  # noqa: E402  (site/charts.py)
 DIST = HERE / "dist"
 REPO = "https://github.com/yottachem/lifesci-tools-tracker"
 SITE_URL = "https://yottachem.github.io/lifesci-tools-tracker/"
+# Technology id -> section of the Technical Due Diligence Scorecard spec library (reverse of its `related` links).
+DILIGENCE_SPECS = {
+    "qpcr_dpcr": "https://yottachem.github.io/tech-diligence/specs.html#dpcr",
+    "affinity_proteomics": "https://yottachem.github.io/tech-diligence/specs.html#immunoassay",
+    "spatial_transcriptomics": "https://yottachem.github.io/tech-diligence/specs.html#spatial",
+    "spatial_proteomics": "https://yottachem.github.io/tech-diligence/specs.html#spatial",
+}
 # Cloudflare Web Analytics site token for yottachem.github.io (public; it ships in the page). Empty = no beacon.
 ANALYTICS_TOKEN = "ee99837aed054d67b79a567044baec28"
 SHARE_MIN = 50  # platform mentions a year before shares are charted
@@ -203,7 +210,7 @@ def main(preview=False):
     DIST.mkdir(parents=True)
     (DIST / "index.html").write_text(env.get_template("index.html.j2").render(**common, page="index", **home_context(panel, meta)))
     for t in panel.values():
-        html = env.get_template("technology.html.j2").render(**common, page=t["id"], claims=claims.get(t["id"], []), **tech_context(t, meta))
+        html = env.get_template("technology.html.j2").render(**common, page=t["id"], claims=claims.get(t["id"], []), diligence=DILIGENCE_SPECS.get(t["id"]), **tech_context(t, meta))
         (DIST / f"{t['id']}.html").write_text(html)
     for name, ctx in (("methods", methods_context(panel)), ("status", status_context(panel, meta))):
         (DIST / f"{name}.html").write_text(env.get_template(f"{name}.html.j2").render(**common, page=name, **ctx))
